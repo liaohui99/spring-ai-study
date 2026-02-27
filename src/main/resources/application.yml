@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: springaialibaba
+  ai:
+    dashscope:
+      api-key: ${BAI_LIAN_API_KEY}
+
+server:
+  port: 7340
