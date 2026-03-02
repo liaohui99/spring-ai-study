@@ -113,7 +113,7 @@ public class SkillsExample {
                 .name("skills-integration-agent")
                 .model(chatModel)
                 .saver(new MemorySaver())
-                .tools(PythonTool.createPythonToolCallback(PythonTool.DESCRIPTION))
+                //.tools(PythonTool.createPythonToolCallback(PythonTool.DESCRIPTION))
                 .hooks(List.of(skillsHook, shellHook))
                 .enableLogging(true)
                 .build();

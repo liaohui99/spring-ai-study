@@ -10,15 +10,10 @@ import com.alibaba.cloud.ai.graph.exception.GraphStateException;
 import com.alibaba.cloud.ai.graph.state.strategy.AppendStrategy;
 import com.alibaba.cloud.ai.graph.state.strategy.ReplaceStrategy;
 import com.alibaba.fastjson.JSON;
-import com.example.springaialibaba.config.ToolErrorInterceptor;
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.model.ChatModel;
-import org.springframework.ai.tool.ToolCallback;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
-import org.springframework.stereotype.Component;
 
 import java.util.HashMap;
 import java.util.List;
@@ -34,13 +29,11 @@ import static com.alibaba.cloud.ai.graph.action.AsyncNodeAction.node_async;
  * @date 2026/2/25 17:21
  * @description: TODO
  */
-@Component
+//@Component
 public class AgentsConfig {
 
 
-    @Autowired
     ChatClient.Builder chatClientBuilder;
-    @Autowired
     ChatModel chatModel;
 
 
@@ -71,8 +64,8 @@ public class AgentsConfig {
                 .addNode("QAndAAgent", QAndA(QAndAAgent))
                 .addEdge(START, "stopAgent")
                 .addConditionalEdges("stopAgent",
-                        AsyncEdgeAction.edge_async(state -> state.value("needStop","false")),
-                        Map.of("true",StateGraph.END,"false", "QAndAAgent"))
+                        AsyncEdgeAction.edge_async(state -> state.value("needStop", "false")),
+                        Map.of("true", StateGraph.END, "false", "QAndAAgent"))
                 .addEdge("QAndAAgent", END);
 
         // 使用检查点器编译图
@@ -291,6 +284,9 @@ public class AgentsConfig {
                 .instruction("You are a helpful weather forecast assistant.")
                 .build();
     }
+
+
+
 
 
 }
