@@ -1,6 +1,5 @@
 package com.example.springaialibaba.example;
 
-import com.alibaba.cloud.ai.agent.python.tool.PythonTool;
 import com.alibaba.cloud.ai.graph.advisors.SkillPromptAugmentAdvisor;
 import com.alibaba.cloud.ai.graph.agent.ReactAgent;
 import com.alibaba.cloud.ai.graph.agent.hook.shelltool.ShellToolAgentHook;
